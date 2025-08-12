@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brightness — Domos, Pérgolas y Roof Gardens</title>
+  <meta name="description" content="Diseñamos e instalamos domos, pérgolas, muros verdes, WPC, piedra laja, barandales y remodelación de roof gardens. Calidad premium, instalación profesional y garantía." />
+  <meta name="theme-color" content="#d4af37" />
+
+  <!-- Favicon (optimizado) + fallbacks -->
+  <link rel="icon" type="image/png" href="imagenes/logo-brightness-optimized.png" />
+  <link rel="icon" sizes="32x32" type="image/png" href="imagenes/logo-brightness-optimized.png" />
+  <link rel="apple-touch-icon" href="imagenes/logo-brightness-optimized.png" />
+  <link rel="alternate icon" type="image/png" href="Logo Brightness PNG.png" />
+
+  <!-- Preloads clave: logo + hero (nueva foto de domo) -->
+  <link rel="preload" as="image" href="imagenes/hero-domo.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="imagenes/logo-brightness-optimized.png" />
+
+  <style>
+    :root{ --bg:#0b1116; --card:#0f1722; --muted:#9fb3c8; --text:#e6eef6; --brand:#d4af37; --brand-2:#f1d97a; --ring:0 0 0 3px rgba(212,175,55,.35); --shadow:0 10px 30px rgba(0,0,0,.35); --radius:18px; }
+    *{box-sizing:border-box}
+    html,body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1100px,92vw);margin-inline:auto}
+    .btn{display:inline-block;padding:.9rem 1.2rem;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#111;font-weight:800;box-shadow:var(--shadow);transition:transform .15s ease, filter .2s ease}
+    .btn:hover{transform:translateY(-2px);filter:saturate(1.1)}
+    .btn-outline{background:transparent;border:1px solid #1f2a37;padding:.85rem 1.1rem;border-radius:999px;color:var(--text)}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(11,17,22,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.04)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+    .logo{display:flex;align-items:center;gap:.7rem;font-weight:900;letter-spacing:.3px}
+    .logo img{width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.06)}
+    .logo .name{font-size:1.05rem}
+    .navlinks{display:flex;gap:1rem;align-items:center}
+    .navlinks a{opacity:.9}
+    .navlinks a:hover{opacity:1}
+
+    /* Hero (usa tu nueva imagen hero-domo.webp) */
+    .hero{position:relative;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background:url('imagenes/hero-domo.webp') center/cover no-repeat;opacity:.25}
+    .hero .inner{position:relative;padding:clamp(4rem,7vw,7rem) 0;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+    .hero h1{font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.05;margin:0 0 1rem}
+    .hero p{color:var(--muted);font-size:1.05rem;margin:0 0 1.5rem}
+    .badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.35);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;margin-bottom:.9rem}
+    .hero-card{background:linear-gradient(180deg, rgba(212,175,55,.10), rgba(15,23,34,.8));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:1rem 1rem 0;box-shadow:var(--shadow)}
+
+    /* Sections */
+    section{padding:clamp(2rem,6vw,4rem) 0}
+    .title{display:flex;align-items:end;justify-content:space-between;margin-bottom:1.2rem}
+    .title h2{margin:0;font-size:clamp(1.6rem,3.3vw,2.2rem)}
+    .subtitle{color:var(--muted);margin:0}
+
+    .grid{display:grid;gap:1rem}
+    .grid.cards{grid-template-columns:repeat(12,1fr)}
+    .card{grid-column:span 12;background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:1rem;transition:transform .15s ease, box-shadow .2s ease}
+    .card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .card h3{margin:.2rem 0 .3rem}
+    .card p{margin:.3rem 0;color:var(--muted)}
+    .icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.35);margin-bottom:.6rem}
+    @media(min-width:720px){.card{grid-column:span 6}}
+    @media(min-width:980px){.card{grid-column:span 4}}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:.8rem}
+    .gallery img{border-radius:14px;border:1px solid rgba(255,255,255,.06)}
+    .gallery>*{grid-column:span 12}
+    @media(min-width:720px){.gallery>*{grid-column:span 6}}
+    @media(min-width:980px){.gallery>*{grid-column:span 4}}
+
+    /* FAQ */
+    .faq .q{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:1rem;margin:.6rem 0;cursor:pointer}
+    .faq .q[aria-expanded="true"]{outline:var(--ring)}
+    .faq .a{display:none;color:var(--muted);padding:.6rem 0 .1rem}
+
+    /* Form */
+    form{display:grid;gap:.8rem}
+    input,textarea,select{background:#0b1420;border:1px solid #1f2a37;border-radius:12px;padding:.9rem;color:var(--text)}
+    input:focus,textarea:focus,select:focus{outline:var(--ring)}
+
+    /* Footer + WA */
+    .footer{border-top:1px solid rgba(255,255,255,.06);padding:1.2rem 0;color:#9fb3c8}
+    .wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:white;border-radius:999px;padding:.9rem 1rem;font-weight:800;box-shadow:var(--shadow)}
+
+    /* Lightbox */
+    #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:1000}
+    #lightbox[aria-hidden="false"]{display:flex}
+    #lightbox img{max-width:92vw;max-height:92vh;border-radius:14px;border:1px solid rgba(255,255,255,.15);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+    #lightbox .close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:.5rem .75rem;cursor:pointer;font-size:1.1rem}
+    #lightbox .close:focus{outline:var(--ring)}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#">
+        <img src="imagenes/logo-brightness-optimized.png" alt="Logo Brightness" />
+        <span class="name">Brightness</span>
+      </a>
+      <nav class="navlinks">
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria-ajedrez">Galería</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto" class="btn">Cotiza ahora</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container inner">
+      <div>
+        <span class="badge">Calidad premium • Instalación profesional • Garantía</span>
+        <h1>Domos y pérgolas que elevan tu espacio</h1>
+        <p>Transformamos terrazas y roof gardens en una extensión de tu hogar. Domos corredizos automatizados, pérgolas, muros verdes, WPC, piedra laja, barandales de vidrio, iluminación y canaletas pluviales impecables.</p>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+          <a class="btn" href="#contacto">Solicitar cotización</a>
+          <a class="btn-outline" href="#galeria-ajedrez">Ver proyectos</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img alt="Domo con celosías de madera" src="imagenes/hero-domo.webp" style="border-radius:14px;border:1px solid rgba(255,255,255,.1)" />
+        <div class="container" style="padding:.9rem 0 1.1rem">
+          <p class="subtitle" style="margin:.2rem 0 0">Cada proyecto se construye con acero estructural, cristal de 6 mm con control solar, sellos y canaleta perimetral para una instalación limpia y duradera.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios">
+    <div class="container">
+      <div class="title"><h2>Servicios principales</h2><p class="subtitle">Diseño, fabricación e instalación a la medida</p></div>
+      <div class="grid cards">
+        <article class="card"><div class="icon">🏡</div><h3>Pérgolas a medida</h3><p>Estructura en acero IPR y PTR, acabados premium y opciones en madera o WPC. Integración lista para iluminación.</p></article>
+        <article class="card"><div class="icon">🪟</div><h3>Domos corredizos automatizados</h3><p>Control por botonera, app o control (según configuración). Cristal de 6 mm con película de control solar y rieles silenciosos.</p></article>
+        <article class="card"><div class="icon">🌿</div><h3>Muros verdes</h3><p>Soluciones naturales o artificiales para refrescar tu espacio, con sistemas de riego opcionales.</p></article>
+        <article class="card"><div class="icon">🧱</div><h3>Muros WPC y piedra laja</h3><p>Revestimientos durables y elegantes que resisten a la intemperie con mínimo mantenimiento.</p></article>
+        <article class="card"><div class="icon">🪟</div><h3>Barandales de vidrio</h3><p>Vidrio templado esmerilado o claro, herrajes de calidad y anclajes seguros para vistas despejadas.</p></article>
+        <article class="card"><div class="icon">💡</div><h3>Instalación eléctrica e iluminación</h3><p>Bajadas de luz ocultas dentro de PTR, spots y lámparas a elegir. Instalación limpia y segura.</p></article>
+        <article class="card"><div class="icon">💧</div><h3>Canaletas y bajantes pluviales</h3><p>Canaleta perimetral y adaptación con tubos para dirigir el agua de lluvia sin fugas.</p></article>
+        <article class="card"><div class="icon">📐</div><h3>Asesoría y diseño</h3><p>Te guiamos en materiales, medidas y acabados para maximizar luz, ventilación y confort.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería: Ajedrez -->
+  <section id="galeria-ajedrez">
+    <div class="container">
+      <div class="title"><h2>Domos de cristal con celosías de madera — diseño "ajedrez"</h2><p class="subtitle">Selección de proyectos con patrón cuadrícula y láminas de cristal entre celosías de madera.</p></div>
+      <div class="gallery">
+        <picture><source type="image/webp" srcset="imagenes/ajedrez-1-480.webp 480w, imagenes/ajedrez-1-800.webp 800w, imagenes/ajedrez-1-1200.webp 1200w, imagenes/ajedrez-1-1600.webp 1600w" /><img src="imagenes/ajedrez-1-800.webp" alt="Vista inferior del domo ajedrez de madera y cristal" loading="lazy" /></picture>
+        <picture><source type="image/webp" srcset="imagenes/ajedrez-2-480.webp 480w, imagenes/ajedrez-2-800.webp 800w, imagenes/ajedrez-2-1200.webp 1200w, imagenes/ajedrez-2-1600.webp 1600w" /><img src="imagenes/ajedrez-2-800.webp" alt="Domo ajedrez madera 2" loading="lazy" /></picture>
+        <picture><source type="image/webp" srcset="imagenes/ajedrez-3-480.webp 480w, imagenes/ajedrez-3-800.webp 800w, imagenes/ajedrez-3-1200.webp 1200w, imagenes/ajedrez-3-1600.webp 1600w" /><img src="imagenes/ajedrez-3-800.webp" alt="Domo ajedrez madera 3" loading="lazy" /></picture>
+        <picture><source type="image/webp" srcset="imagenes/ajedrez-4-480.webp 480w, imagenes/ajedrez-4-800.webp 800w, imagenes/ajedrez-4-1200.webp 1200w, imagenes/ajedrez-4-1600.webp 1600w" /><img src="imagenes/ajedrez-4-800.webp" alt="Domo ajedrez madera 7" loading="lazy" /></picture>
+        <picture><source type="image/webp" srcset="imagenes/ajedrez-5-480.webp 480w, imagenes/ajedrez-5-800.webp 800w, imagenes/ajedrez-5-1200.webp 1200w, imagenes/ajedrez-5-1600.webp 1600w" /><img src="imagenes/ajedrez-5-800.webp" alt="Domo ajedrez madera 22 outlet" loading="lazy" /></picture>
+        <picture><source type="image/webp" srcset="imagenes/ajedrez-6-480.webp 480w, imagenes/ajedrez-6-800.webp 800w, imagenes/ajedrez-6-1200.webp 1200w, imagenes/ajedrez-6-1600.webp 1600w" /><img src="imagenes/ajedrez-6-800.webp" alt="Domo ajedrez madera 23 outlet" loading="lazy" /></picture>
+        <picture><source type="image/webp" srcset="imagenes/ajedrez-7-480.webp 480w, imagenes/ajedrez-7-800.webp 800w, imagenes/ajedrez-7-1200.webp 1200w, imagenes/ajedrez-7-1600.webp 1600w" /><img src="imagenes/ajedrez-7-800.webp" alt="Domo ajedrez madera 24 outlet" loading="lazy" /></picture>
+        <picture><source type="image/webp" srcset="imagenes/ajedrez-8-480.webp 480w, imagenes/ajedrez-8-800.webp 800w, imagenes/ajedrez-8-1200.webp 1200w, imagenes/ajedrez-8-1600.webp 1600w" /><img src="imagenes/ajedrez-8-800.webp" alt="Domo ajedrez madera 27" loading="lazy" /></picture>
+        <picture><source type="image/webp" srcset="imagenes/ajedrez-9-480.webp 480w, imagenes/ajedrez-9-800.webp 800w, imagenes/ajedrez-9-1200.webp 1200w, imagenes/ajedrez-9-1600.webp 1600w" /><img src="imagenes/ajedrez-9-800.webp" alt="Domo ajedrez madera 28" loading="lazy" /></picture>
+        <picture><source type="image/webp" srcset="imagenes/ajedrez-10-480.webp 480w, imagenes/ajedrez-10-800.webp 800w, imagenes/ajedrez-10-1200.webp 1200w, imagenes/ajedrez-10-1600.webp 1600w" /><img src="imagenes/ajedrez-10-800.webp" alt="Domo ajedrez madera" loading="lazy" /></picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios -->
+  <section>
+    <div class="container">
+      <div class="title"><h2>Lo que dicen nuestros clientes</h2><p class="subtitle">Historias reales de transformación</p></div>
+      <div class="grid cards">
+        <article class="card"><p>“La pérgola quedó espectacular. Trabajan limpio, a tiempo y con atención al detalle.”</p><p style="color:#c7d7ea">— Karla G.</p></article>
+        <article class="card"><p>“El domo corredizo hace toda la diferencia: entra luz sin calor. Recomendados.”</p><p style="color:#c7d7ea">— Luis R.</p></article>
+        <article class="card"><p>“Nos propusieron soluciones para el desagüe y la iluminación que no habíamos considerado.”</p><p style="color:#c7d7ea">— Miriam T.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <div class="container">
+      <div class="title"><h2>Preguntas frecuentes</h2><p class="subtitle">Transparencia desde la primera llamada</p></div>
+      <div class="q" tabindex="0" aria-expanded="false"><strong>¿Qué información necesitan para cotizar?</strong><div class="a">Medidas aproximadas del área, ubicación del proyecto y fotos del espacio. Con eso calculamos materiales, logística y tiempos.</div></div>
+      <div class="q" tabindex="0" aria-expanded="false"><strong>¿Qué materiales usan?</strong><div class="a">🔸 Estructura resistente con vigas de acero IPR 6x4” y PTR 4x2”.<br>🔸 Postes de PTR 4x4” anclados con taquetes de expansión y soldados con placas.<br>🔸 Cristal de 6 mm con tecnología de control solar, elimina el efecto invernadero y bloquea el 99% de los rayos UV.<br>🔸 Celosías de madera decorativa de 3x2 cm, en el tono que tú elijas.<br>🔸 Canaleta perimetral para desagüe eficiente.<br>🔸 Doble sellado en los cristales para mayor aislamiento.<br>🔸 Opción de iluminación con cableado invisible.<br><br>Cada domo es un proyecto personalizado y diseñado para durar toda la vida.</div></div>
+      <div class="q" tabindex="0" aria-expanded="false"><strong>¿Ofrecen garantía?</strong><div class="a">Sí, todos nuestros proyectos cuentan con garantía por escrito y servicio postventa.</div></div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <div class="container">
+      <div class="title"><h2>Solicita tu cotización</h2><p class="subtitle">Te respondemos el mismo día hábil</p></div>
+      <div class="grid" style="grid-template-columns:1.1fr .9fr;gap:1rem">
+        <div class="card" style="grid-column:1/span 1">
+          <form id="formCotiza">
+            <input required name="nombre" placeholder="Tu nombre" />
+            <input required name="telefono" placeholder="WhatsApp o teléfono" />
+            <input name="ubicacion" placeholder="Ubicación de la obra (ciudad/colonia)" />
+            <textarea required name="detalle" rows="5" placeholder="Medidas aproximadas y qué te gustaría instalar"></textarea>
+            <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+              <button class="btn" type="submit">Enviar por WhatsApp</button>
+              <a class="btn-outline" href="tel:+525539008675">Llamar ahora</a>
+            </div>
+          </form>
+        </div>
+        <div class="card" style="grid-column:2/span 1">
+          <h3>¿Por qué elegir Brightness?</h3>
+          <p style="color:var(--muted);line-height:1.6">Con Brightness contarás con el respaldo de una empresa experta en estructuras tipo domo, reconocida por su alto nivel de calidad, eficiencia en tiempos de entrega y propuestas innovadoras que combinan resistencia y durabilidad con diseño estético y balance visual.</p>
+          <p style="color:var(--muted);line-height:1.6">Nuestros domos están pensados para resistir condiciones exteriores extremas, requieren cero mantenimiento y tienen una larga vida útil, lo que los convierte en una solución ideal para entornos urbanos.</p>
+          <p style="color:var(--muted);line-height:1.6">Se trata de estructuras de alto nivel, elegantes, funcionales y creadas para perdurar por generaciones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+      <small>© <span id="year"></span> Brightness. Todos los derechos reservados.</small>
+      <small><a href="#">Aviso de privacidad</a></small>
+    </div>
+  </div>
+
+  <!-- Botón flotante WhatsApp -->
+  <a class="wa" id="waFloat" href="https://wa.me/5215539008675?text=Hola%20Brightness,%20quiero%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener">WhatsApp</a>
+
+  <!-- Lightbox markup -->
+  <div id="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada">
+    <button class="close" type="button" aria-label="Cerrar">×</button>
+    <img id="lightbox-img" alt="Imagen de galería ampliada" />
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      // Tests básicos (para no volver a romper el year/WA)
+      console.assert(document.getElementById('year'), 'TEST: #year debe existir');
+      console.assert(document.getElementById('waFloat')?.href.includes('wa.me/5215539008675'), 'TEST: WA debe ser 5215539008675');
+      console.assert(document.querySelector('a[href^="tel:"]')?.href.includes('+525539008675'), 'TEST: tel: debe ser +525539008675');
+      console.assert(document.getElementById('formCotiza'), 'TEST: #formCotiza debe existir');
+
+      // Año dinámico
+      const yearEl = document.getElementById('year'); if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Toggle FAQ accesible
+      document.querySelectorAll('.faq .q').forEach(q => {
+        const toggle = (el)=>{ const open = el.getAttribute('aria-expanded') === 'true'; el.setAttribute('aria-expanded', String(!open)); const a = el.querySelector('.a'); if (a) a.style.display = open ? 'none' : 'block'; };
+        q.addEventListener('click', () => toggle(q));
+        q.addEventListener('keydown', (e) => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggle(q); } });
+      });
+
+      // Enviar form a WhatsApp
+      const form = document.getElementById('formCotiza');
+      if (form){
+        form.addEventListener('submit', (e)=>{
+          e.preventDefault();
+          const data = new FormData(form);
+          const nombre = encodeURIComponent(data.get('nombre'));
+          const telefono = encodeURIComponent(data.get('telefono'));
+          const ubicacion = encodeURIComponent(data.get('ubicacion')||'');
+          const detalle = encodeURIComponent(data.get('detalle'));
+          const msg = `Hola Brightness, soy ${nombre}. Mi tel: ${telefono}. Ubicación: ${ubicacion}. Quiero cotizar: ${detalle}`;
+          const url = `https://wa.me/5215539008675?text=${msg}`;
+          window.open(url, '_blank');
+        });
+      }
+
+      // Lightbox
+      const lb = document.getElementById('lightbox');
+      const imgEl = document.getElementById('lightbox-img');
+      const closeBtn = lb.querySelector('.close');
+      const gallery = document.querySelector('#galeria-ajedrez .gallery');
+      if(lb && imgEl && gallery){
+        const open = (src, alt)=>{ imgEl.src = src; imgEl.alt = alt || 'Imagen de galería ampliada'; lb.setAttribute('aria-hidden','false'); closeBtn.focus(); };
+        const close = ()=>{ lb.setAttribute('aria-hidden','true'); imgEl.removeAttribute('src'); };
+        gallery.addEventListener('click', (e)=>{
+          const t = e.target; if(!(t && t.tagName==='IMG')) return;
+          const small = t.currentSrc || t.src;
+          let large = small.replace('-800.webp','-1600.webp').replace('-480.webp','-1600.webp').replace('-1200.webp','-1600.webp');
+          open(large, t.alt);
+        });
+        closeBtn.addEventListener('click', close);
+        lb.addEventListener('click', (e)=>{ if(e.target===lb) close(); });
+        document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') close(); });
+      }
+    });
+  </script>
+</body>
+</html>
